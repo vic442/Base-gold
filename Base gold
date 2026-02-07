@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title GoldOnBase
+ * @dev High-security ERC20 token for Gold representation on Base Network.
+ */
+contract GoldToken is ERC20, ERC20Burnable, Ownable {
+
+    // Decimals are set to 18 by default. 
+    // If representing 1 token = 1 gram, 18 decimals allows for micro-fractions.
+    constructor(address initialOwner) 
+        ERC20("Gold", "GOLD") 
+        Ownable(initialOwner) 
+    {
+        // Initial mint: 1,000,000 GOLD to the deployer
+        _mint(initialOwner, 1000000 * 10**decimals());
+    }
+
+    /**
+     * @dev Function to mint new tokens. 
+     * For an RWA, this would be called after a physical gold audit.
+     */
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+}
